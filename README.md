@@ -80,20 +80,8 @@ stat-deskriptif-modular/
 ├── index.html                        # Halaman utama siap buka (terhubung ke css/* dan js/*)
 ├── sample_mahasiswa.csv              # Berkas contoh CSV multi-kolom untuk pengujian
 ├── README.md                         # Dokumentasi struktur proyek
-├── partials/                         # Potongan kode HTML tiap bagian (section)
-│   ├── layout.html                   # Kerangka dasar HTML & penanda posisi section
-│   ├── section-header.html           # Header & navigasi atas
-│   ├── section-input.html            # Bagian 1: Input manual & unggah CSV
-│   ├── section-summary.html          # Kop cetak, tombol ekspor & kesimpulan bahasa awam
-│   ├── section-stats-cards.html      # Bagian 2: Kartu 14 parameter statistik
-│   ├── section-visualization.html    # Bagian 3: Grafik Plotly.js & tabel frekuensi Sturges
-│   ├── section-sorted-viewer.html    # Daftar data terurut (Sorted Data Viewer)
-│   └── section-modal-footer.html     # Modal kamus rumus & footer halaman
-├── css/                              # Potongan kode CSS per fungsi
-│   ├── 01-base.css                   # Font, warna tema dasar & helper cetak
-│   ├── 02-components.css             # Gaya kartu section & kartu parameter statistik
-│   ├── 03-plugins.css                # Kustomisasi scrollbar & modebar Plotly.js
-│   └── 04-print.css                  # Pengaturan cetak / simpan PDF
+├── css/                              # Stylesheet utama aplikasi
+│   └── style.css                     # Gaya dasar, komponen, plugin & cetak
 └── js/                               # Potongan kode JavaScript per modul
     ├── 01-state-utils.js             # State global, dataset contoh & helper alert
     ├── 02-input-parser.js            # Parser input manual & unggah CSV (PapaParse)

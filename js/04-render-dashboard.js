@@ -16,7 +16,6 @@ function renderPlainLanguageSummary(stats) {
     <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
       <div class="p-4 rounded-xl bg-indigo-950/40 border border-indigo-800/50">
         <div class="text-xs font-semibold text-indigo-300 mb-1.5 flex items-center gap-1.5">
-          <svg class="w-4 h-4 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
           Nilai Khas / Rata-rata
         </div>
         <p class="text-xs text-slate-300 leading-relaxed">
@@ -26,7 +25,6 @@ function renderPlainLanguageSummary(stats) {
 
       <div class="p-4 rounded-xl bg-blue-950/40 border border-blue-800/50">
         <div class="text-xs font-semibold text-blue-300 mb-1.5 flex items-center gap-1.5">
-          <svg class="w-4 h-4 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
           Rentang & Sebaran
         </div>
         <p class="text-xs text-slate-300 leading-relaxed">
@@ -36,7 +34,7 @@ function renderPlainLanguageSummary(stats) {
 
       <div class="p-4 rounded-xl bg-amber-950/40 border border-amber-800/50">
         <div class="text-xs font-semibold text-amber-300 mb-1.5 flex items-center gap-1.5">
-          <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+
           Deteksi Kejanggalan Data
         </div>
         <p class="text-xs text-slate-300 leading-relaxed">
@@ -78,7 +76,7 @@ function renderDashboardStats(stats) {
     if (stats.allOutliers.length === 0) {
       outlierBadgeContainer.innerHTML = `
         <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-950/60 text-emerald-400 border border-emerald-800">
-          <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+
           Bagus! Tidak ada angka yang aneh atau outlier terdeteksi
         </span>
       `;
