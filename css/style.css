@@ -1,12 +1,14 @@
 :root {
   --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
+  --color-navy: #0f172a;
+  --color-teal: #0f766e;
 }
 
 body {
   font-family: var(--font-sans);
-  background-color: #0b0f19;
-  color: #f1f5f9;
+  background-color: #f1f5f9;
+  color: var(--color-navy);
   min-height: 100vh;
 }
 
@@ -22,20 +24,23 @@ body {
 
 /* Kartu Kontainer Section Utama */
 .app-card {
-  background: #111827;
-  border: 1px solid #1f2937;
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -2px rgba(0, 0, 0, 0.2);
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 4px 12px -2px rgba(15, 23, 42, 0.08), 0 2px 5px -2px rgba(15, 23, 42, 0.06);
   transition: all 0.2s ease-in-out;
 }
 
 .app-card:hover {
-  border-color: #374151;
+  border-color: #e2e8f0;
+}
+
+.summary-panel {
+  background-image: linear-gradient(to right, #ccfbf1, #dbeafe, #f1f5f9);
 }
 
 /* Kartu Metrik 14 Parameter Statistik */
 .stat-metric-card {
-  background: #111827;
-  border: 1px solid #1f2937;
+  border: 1px solid #e2e8f0;
   border-radius: 1rem;
   padding: 1.25rem;
   transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
@@ -44,8 +49,91 @@ body {
 
 .stat-metric-card:hover {
   transform: translateY(-2px);
-  border-color: #6366f1;
-  box-shadow: 0 8px 20px -4px rgba(99, 102, 241, 0.15), 0 4px 6px -2px rgba(0, 0, 0, 0.3);
+  border-color: #99f6e4;
+  box-shadow: 0 8px 20px -4px rgba(13, 148, 136, 0.16), 0 4px 6px -2px rgba(15, 23, 42, 0.08);
+}
+
+.has-stat-tooltip {
+  position: relative;
+  cursor: help;
+}
+
+.has-stat-tooltip:hover,
+.has-stat-tooltip:focus-visible {
+  z-index: 30;
+}
+
+.has-stat-tooltip:focus-visible {
+  outline: 2px solid #0d9488;
+  outline-offset: 3px;
+}
+
+.stat-tooltip {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  left: 50%;
+  z-index: 50;
+  width: 20rem;
+  max-width: calc(100vw - 2rem);
+  padding: 0.75rem;
+  border: 1px solid #99f6e4;
+  border-left: 3px solid #0f766e;
+  border-radius: 0.75rem;
+  background: #0f172a;
+  box-shadow: 0 12px 24px -8px rgba(15, 23, 42, 0.3);
+  color: #f8fafc;
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 1.5;
+  text-align: left;
+  white-space: pre-line;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, -4px);
+  transition: opacity 0.15s ease, transform 0.15s ease;
+  pointer-events: none;
+}
+
+.stat-tooltip .katex {
+  font-size: 1em;
+}
+
+.stat-tooltip .katex-display {
+  margin: 0.35em 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.formula-code {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  padding-top: 0.35em;
+  padding-bottom: 0.35em;
+}
+
+.has-stat-tooltip:hover > .stat-tooltip,
+.has-stat-tooltip:focus-visible > .stat-tooltip {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+}
+
+@media (max-width: 639px) {
+  .stat-tooltip {
+    left: 0;
+    transform: translateY(-4px);
+  }
+
+  .has-stat-tooltip:hover > .stat-tooltip,
+  .has-stat-tooltip:focus-visible > .stat-tooltip {
+    transform: translateY(0);
+  }
+
+  .stat-metric-card > .grid > .has-stat-tooltip:last-child > .stat-tooltip {
+    right: 0;
+    left: auto;
+  }
 }
 
 /* Custom Scrollbars */
@@ -55,29 +143,67 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #0b0f19;
+  background: #f1f5f9;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #334155;
+  background: #94a3b8;
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #475569;
+  background: #64748b;
 }
 
-/* Plotly overrides untuk tema gelap */
-.js-plotly-plot .plotly .modebar {
+/* Plotly overrides untuk tema terang */
+.js-plotly-plot .plotly .modebar,
+.js-plotly-plot .plotly .modebar-group {
   background: transparent !important;
 }
 
+.js-plotly-plot .plotly .modebar-btn {
+  border-radius: 0.375rem !important;
+  transition: background-color 0.15s ease, fill 0.15s ease;
+}
+
+.js-plotly-plot .plotly .modebar-btn:hover {
+  background-color: #ccfbf1 !important;
+}
+
 .js-plotly-plot .plotly .modebar-btn path {
-  fill: #94a3b8 !important;
+  fill: #475569 !important;
 }
 
 .js-plotly-plot .plotly .modebar-btn:hover path {
-  fill: #818cf8 !important;
+  fill: #0f766e !important;
+}
+
+button[class]:focus-visible,
+a[class]:focus-visible,
+input[class]:focus-visible,
+select[class]:focus-visible,
+textarea[class]:focus-visible {
+  outline: 2px solid #0d9488 !important;
+  outline-offset: 2px !important;
+}
+
+.alert-error {
+  background-color: #fff1f2;
+  border-color: #fecdd3;
+  color: #be123c;
+}
+
+.alert-success,
+.alert-info {
+  background-color: #ccfbf1;
+  border-color: #99f6e4;
+  color: #0f766e;
+}
+
+.alert-warning {
+  background-color: #fffbeb;
+  border-color: #fde68a;
+  color: #b45309;
 }
 
 @media print {
@@ -115,7 +241,7 @@ body {
 
   .stat-metric-card,
   .app-card {
-    border: 1px solid #cbd5e1 !important;
+    border: 1px solid #e2e8f0 !important;
     box-shadow: none !important;
     transform: none !important;
     page-break-inside: avoid !important;

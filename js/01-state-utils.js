@@ -43,10 +43,10 @@ function showAlert(message, type = 'error') {
   if (!alertContainer) return;
 
   const bgStyles = {
-    error: 'bg-rose-950/40 border-rose-800/60 text-rose-300',
-    success: 'bg-emerald-950/40 border-emerald-800/60 text-emerald-300',
-    warning: 'bg-amber-950/40 border-amber-800/60 text-amber-300',
-    info: 'bg-indigo-950/40 border-indigo-800/60 text-indigo-300'
+    error: 'alert-error',
+    success: 'alert-success',
+    warning: 'alert-warning',
+    info: 'alert-info'
   };
 
 

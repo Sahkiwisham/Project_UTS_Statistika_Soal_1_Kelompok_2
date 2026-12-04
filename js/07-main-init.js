@@ -123,16 +123,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
     dropZone.addEventListener('dragover', (e) => {
       e.preventDefault();
-      dropZone.classList.add('border-indigo-500', 'bg-indigo-950/20');
+      dropZone.classList.add('border-teal-200', 'bg-teal-50');
     });
 
     dropZone.addEventListener('dragleave', () => {
-      dropZone.classList.remove('border-indigo-500', 'bg-indigo-950/20');
+      dropZone.classList.remove('border-teal-200', 'bg-teal-50');
     });
 
     dropZone.addEventListener('drop', (e) => {
       e.preventDefault();
-      dropZone.classList.remove('border-indigo-500', 'bg-indigo-950/20');
+      dropZone.classList.remove('border-teal-200', 'bg-teal-50');
       if (e.dataTransfer.files && e.dataTransfer.files[0]) {
         fileInput.files = e.dataTransfer.files;
         handleCsvUpload(e.dataTransfer.files[0]);

@@ -11,7 +11,7 @@
 
 ---
 
-Aplikasi web interaktif, responsif, dan siap pakai untuk pengolahan data statistik deskriptif lengkap dengan visualisasi grafis menggunakan **HTML5**, **Tailwind CSS (CDN)**, **JavaScript (ES6+)**, **Plotly.js (CDN)**, dan **PapaParse (CDN)**.
+Aplikasi web interaktif, responsif, dan siap pakai untuk pengolahan data statistik deskriptif lengkap dengan visualisasi grafis menggunakan **HTML5**, **Tailwind CSS (CDN)**, **KaTeX (CDN)** untuk tata letak rumus matematika, **JavaScript (ES6+)**, **Plotly.js (CDN)**, dan **PapaParse (CDN)**.
 
 ---
 

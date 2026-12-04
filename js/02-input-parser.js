@@ -10,13 +10,13 @@ function setInputTab(tab) {
   const panelCsv = document.getElementById('panel-input-csv');
 
   if (tab === 'manual') {
-    if (btnManual) btnManual.className = 'flex-1 py-2.5 px-4 rounded-lg font-semibold text-xs md:text-sm bg-indigo-600 text-white shadow-md shadow-indigo-600/30 flex items-center justify-center gap-2 transition-all';
-    if (btnCsv) btnCsv.className = 'flex-1 py-2.5 px-4 rounded-lg font-medium text-xs md:text-sm text-slate-400 hover:text-slate-200 hover:bg-slate-800/60 flex items-center justify-center gap-2 transition-all';
+    if (btnManual) btnManual.className = 'flex-1 py-2.5 px-4 rounded-lg font-semibold text-xs md:text-sm bg-teal-700 text-white shadow-md shadow-teal-700/30 flex items-center justify-center gap-2 transition-all';
+    if (btnCsv) btnCsv.className = 'flex-1 py-2.5 px-4 rounded-lg font-medium text-xs md:text-sm text-navy-800 hover:text-navy-800 hover:bg-slate-50/60 flex items-center justify-center gap-2 transition-all';
     if (panelManual) panelManual.classList.remove('hidden');
     if (panelCsv) panelCsv.classList.add('hidden');
   } else {
-    if (btnManual) btnManual.className = 'flex-1 py-2.5 px-4 rounded-lg font-medium text-xs md:text-sm text-slate-400 hover:text-slate-200 hover:bg-slate-800/60 flex items-center justify-center gap-2 transition-all';
-    if (btnCsv) btnCsv.className = 'flex-1 py-2.5 px-4 rounded-lg font-semibold text-xs md:text-sm bg-indigo-600 text-white shadow-md shadow-indigo-600/30 flex items-center justify-center gap-2 transition-all';
+    if (btnManual) btnManual.className = 'flex-1 py-2.5 px-4 rounded-lg font-medium text-xs md:text-sm text-navy-800 hover:text-navy-800 hover:bg-slate-50/60 flex items-center justify-center gap-2 transition-all';
+    if (btnCsv) btnCsv.className = 'flex-1 py-2.5 px-4 rounded-lg font-semibold text-xs md:text-sm bg-teal-700 text-white shadow-md shadow-teal-700/30 flex items-center justify-center gap-2 transition-all';
     if (panelManual) panelManual.classList.add('hidden');
     if (panelCsv) panelCsv.classList.remove('hidden');
   }
@@ -171,12 +171,12 @@ function updateCsvPreview(rows, headers) {
 
   if (!previewContainer || !previewThead || !previewTbody) return;
 
-  previewThead.innerHTML = `<tr>${headers.map(h => `<th class="py-2 px-3 text-left font-mono text-xs font-semibold text-slate-300 bg-slate-800">${h}</th>`).join('')}</tr>`;
+  previewThead.innerHTML = `<tr>${headers.map(h => `<th class="py-2 px-3 text-left font-mono text-xs font-semibold text-navy-900 bg-slate-50">${h}</th>`).join('')}</tr>`;
 
   const previewRows = rows.slice(0, 3);
   previewTbody.innerHTML = previewRows.map(r => `
-    <tr class="border-t border-slate-800">
-      ${headers.map(h => `<td class="py-2 px-3 text-xs font-mono text-slate-400 truncate max-w-[140px]">${r[h] ?? ''}</td>`).join('')}
+    <tr class="border-t border-slate-200">
+      ${headers.map(h => `<td class="py-2 px-3 text-xs font-mono text-navy-800 truncate max-w-[140px]">${r[h] ?? ''}</td>`).join('')}
     </tr>
   `).join('');
 

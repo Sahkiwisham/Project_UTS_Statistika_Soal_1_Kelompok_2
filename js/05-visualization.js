@@ -103,21 +103,21 @@ function generateFrequencyDistribution(sorted, stats) {
   };
 }
 
-const PLOTLY_DARK_LAYOUT = {
-  font: { family: 'Plus Jakarta Sans, sans-serif', color: '#94a3b8', size: 12 },
+const PLOTLY_LIGHT_LAYOUT = {
+  font: { family: 'Plus Jakarta Sans, sans-serif', color: '#334155', size: 12 },
   paper_bgcolor: 'rgba(0,0,0,0)',
-  plot_bgcolor: '#0f172a',
+  plot_bgcolor: '#ffffff',
   margin: { l: 55, r: 35, t: 40, b: 50 },
   autosize: true,
   xaxis: {
-    gridcolor: 'rgba(255, 255, 255, 0.07)',
-    zerolinecolor: 'rgba(255, 255, 255, 0.15)',
-    tickfont: { color: '#94a3b8' }
+    gridcolor: '#e2e8f0',
+    zerolinecolor: '#e2e8f0',
+    tickfont: { color: '#475569' }
   },
   yaxis: {
-    gridcolor: 'rgba(255, 255, 255, 0.07)',
-    zerolinecolor: 'rgba(255, 255, 255, 0.15)',
-    tickfont: { color: '#94a3b8' }
+    gridcolor: '#e2e8f0',
+    zerolinecolor: '#e2e8f0',
+    tickfont: { color: '#475569' }
   }
 };
 
@@ -144,27 +144,27 @@ function renderHistogramPlot(data, stats) {
     type: 'histogram',
     name: 'Frekuensi Data',
     marker: {
-      color: 'rgba(99, 102, 241, 0.75)',
-      line: { color: '#818cf8', width: 1.5 }
+      color: 'rgba(13, 148, 136, 0.28)',
+      line: { color: '#0f766e', width: 1.5 }
     },
     opacity: 0.9,
     hovertemplate: 'Rentang Nilai: %{x}<br>Jumlah Kemunculan: %{y}<extra></extra>'
   };
 
   const layout = {
-    ...PLOTLY_DARK_LAYOUT,
+    ...PLOTLY_LIGHT_LAYOUT,
     title: {
       text: '<b>Grafik Histogram Sebaran Frekuensi Data</b>',
-      font: { color: '#f8fafc', size: 15 },
+      font: { color: '#0f172a', size: 15 },
       x: 0.05
     },
     xaxis: {
-      ...PLOTLY_DARK_LAYOUT.xaxis,
-      title: { text: 'Nilai Data', font: { color: '#cbd5e1', size: 12 } }
+      ...PLOTLY_LIGHT_LAYOUT.xaxis,
+      title: { text: 'Nilai Data', font: { color: '#334155', size: 12 } }
     },
     yaxis: {
-      ...PLOTLY_DARK_LAYOUT.yaxis,
-      title: { text: 'Banyak Kemunculan (Frekuensi)', font: { color: '#cbd5e1', size: 12 } }
+      ...PLOTLY_LIGHT_LAYOUT.yaxis,
+      title: { text: 'Banyak Kemunculan (Frekuensi)', font: { color: '#334155', size: 12 } }
     },
     shapes: [
       {
@@ -174,7 +174,7 @@ function renderHistogramPlot(data, stats) {
         y0: 0,
         y1: 1,
         yref: 'paper',
-        line: { color: '#f97316', width: 2.5, dash: 'dash' }
+        line: { color: '#d97706', width: 2.5, dash: 'dash' }
       },
       {
         type: 'line',
@@ -183,7 +183,7 @@ function renderHistogramPlot(data, stats) {
         y0: 0,
         y1: 1,
         yref: 'paper',
-        line: { color: '#10b981', width: 2.5, dash: 'dot' }
+        line: { color: '#1e3a8a', width: 2.5, dash: 'dot' }
       }
     ],
     annotations: [
@@ -194,12 +194,12 @@ function renderHistogramPlot(data, stats) {
         text: `Mean: ${formatNum(stats.mean)}`,
         showarrow: true,
         arrowhead: 2,
-        arrowcolor: '#f97316',
+        arrowcolor: '#d97706',
         ax: 35,
         ay: -25,
-        font: { color: '#ffffff', size: 11, family: 'Plus Jakarta Sans, sans-serif' },
-        bgcolor: '#ea580c',
-        bordercolor: '#f97316',
+        font: { color: '#b45309', size: 11, family: 'Plus Jakarta Sans, sans-serif' },
+        bgcolor: '#fffbeb',
+        bordercolor: '#d97706',
         borderwidth: 1,
         borderpad: 4
       },
@@ -210,12 +210,12 @@ function renderHistogramPlot(data, stats) {
         text: `Median: ${formatNum(stats.median)}`,
         showarrow: true,
         arrowhead: 2,
-        arrowcolor: '#10b981',
+        arrowcolor: '#1e3a8a',
         ax: -40,
         ay: -20,
-        font: { color: '#ffffff', size: 11, family: 'Plus Jakarta Sans, sans-serif' },
-        bgcolor: '#059669',
-        bordercolor: '#10b981',
+        font: { color: '#1e3a8a', size: 11, family: 'Plus Jakarta Sans, sans-serif' },
+        bgcolor: '#dbeafe',
+        bordercolor: '#1e3a8a',
         borderwidth: 1,
         borderpad: 4
       }
@@ -239,27 +239,27 @@ function renderBoxplotPlot(data, stats, orientation = 'h') {
     jitter: 0.35,
     pointpos: -1.8,
     boxmean: 'sd',
-    marker: { color: '#818cf8', size: 6, outliercolor: '#ef4444' },
-    line: { color: '#6366f1', width: 2 },
-    fillcolor: 'rgba(99, 102, 241, 0.25)',
+    marker: { color: '#1e3a8a', size: 6, outliercolor: '#d97706' },
+    line: { color: '#1e3a8a', width: 2 },
+    fillcolor: 'rgba(30, 58, 138, 0.24)',
     hoveron: 'boxes+points',
     hovertemplate: isHorizontal ? 'Nilai: %{x}<extra></extra>' : 'Nilai: %{y}<extra></extra>'
   };
 
   const layout = {
-    ...PLOTLY_DARK_LAYOUT,
+    ...PLOTLY_LIGHT_LAYOUT,
     title: {
       text: `<b>Grafik Kotak (Boxplot) Lima Serangkai & Outlier (${isHorizontal ? 'Horizontal' : 'Vertikal'})</b>`,
-      font: { color: '#f8fafc', size: 15 },
+      font: { color: '#0f172a', size: 15 },
       x: 0.05
     },
     xaxis: {
-      ...PLOTLY_DARK_LAYOUT.xaxis,
-      title: { text: isHorizontal ? 'Nilai Data' : '', font: { color: '#cbd5e1', size: 12 } }
+      ...PLOTLY_LIGHT_LAYOUT.xaxis,
+      title: { text: isHorizontal ? 'Nilai Data' : '', font: { color: '#334155', size: 12 } }
     },
     yaxis: {
-      ...PLOTLY_DARK_LAYOUT.yaxis,
-      title: { text: !isHorizontal ? 'Nilai Data' : '', font: { color: '#cbd5e1', size: 12 } }
+      ...PLOTLY_LIGHT_LAYOUT.yaxis,
+      title: { text: !isHorizontal ? 'Nilai Data' : '', font: { color: '#334155', size: 12 } }
     },
     annotations: [
       {
@@ -269,9 +269,9 @@ function renderBoxplotPlot(data, stats, orientation = 'h') {
         y: 0.05,
         text: `Q1: ${formatNum(stats.q1)} | Median: ${formatNum(stats.median)} | Q3: ${formatNum(stats.q3)} | Outlier: ${stats.allOutliers.length}`,
         showarrow: false,
-        font: { color: '#cbd5e1', size: 11, family: 'JetBrains Mono, monospace' },
-        bgcolor: '#1e293b',
-        bordercolor: '#334155',
+        font: { color: '#334155', size: 11, family: 'JetBrains Mono, monospace' },
+        bgcolor: '#f1f5f9',
+        bordercolor: '#e2e8f0',
         borderwidth: 1
       }
     ]
@@ -293,8 +293,8 @@ function renderFrequencyBarChart(freqTable) {
     type: 'bar',
     name: 'Banyak Data per Interval',
     marker: {
-      color: '#6366f1',
-      line: { color: '#818cf8', width: 1.5 }
+      color: '#0f766e',
+      line: { color: '#0d9488', width: 1.5 }
     },
     textposition: 'auto',
     textfont: {
@@ -307,19 +307,19 @@ function renderFrequencyBarChart(freqTable) {
   };
 
   const layout = {
-    ...PLOTLY_DARK_LAYOUT,
+    ...PLOTLY_LIGHT_LAYOUT,
     title: {
       text: '<b>Diagram Batang Frekuensi (Berdasarkan Kelompok Interval)</b>',
-      font: { color: '#f8fafc', size: 15 },
+      font: { color: '#0f172a', size: 15 },
       x: 0.05
     },
     xaxis: {
-      ...PLOTLY_DARK_LAYOUT.xaxis,
-      title: { text: 'Kelompok Interval Nilai', font: { color: '#cbd5e1', size: 12 } }
+      ...PLOTLY_LIGHT_LAYOUT.xaxis,
+      title: { text: 'Kelompok Interval Nilai', font: { color: '#334155', size: 12 } }
     },
     yaxis: {
-      ...PLOTLY_DARK_LAYOUT.yaxis,
-      title: { text: 'Frekuensi (Jumlah Data)', font: { color: '#cbd5e1', size: 12 } }
+      ...PLOTLY_LIGHT_LAYOUT.yaxis,
+      title: { text: 'Frekuensi (Jumlah Data)', font: { color: '#334155', size: 12 } }
     }
   };
 
@@ -331,15 +331,15 @@ function renderFrequencyTable(freqTable) {
   if (!tbody || !freqTable) return;
 
   tbody.innerHTML = freqTable.rows.map(row => `
-    <tr class="border-b border-slate-800 hover:bg-slate-800/40 transition-colors">
-      <td class="py-2.5 px-3 font-mono text-center text-slate-400 font-semibold">${row.classNumber}</td>
-      <td class="py-2.5 px-3 font-mono font-bold text-indigo-400">${row.interval}</td>
-      <td class="py-2.5 px-3 font-mono text-slate-300">${row.boundaries}</td>
-      <td class="py-2.5 px-3 font-mono text-slate-300 text-center font-medium">${formatNum(row.midpoint)}</td>
-      <td class="py-2.5 px-3 font-mono font-bold text-white text-center bg-indigo-950/30">${row.frequency}</td>
-      <td class="py-2.5 px-3 font-mono text-emerald-400 text-center font-semibold">${formatNum(row.relFrequency)}%</td>
-      <td class="py-2.5 px-3 font-mono text-sky-400 text-center">${row.cumFreqLess}</td>
-      <td class="py-2.5 px-3 font-mono text-amber-400 text-center">${row.cumFreqMore}</td>
+    <tr class="border-b border-slate-200 hover:bg-slate-50/40 transition-colors">
+      <td class="py-2.5 px-3 font-mono text-center text-navy-800 font-semibold">${row.classNumber}</td>
+      <td class="py-2.5 px-3 font-mono font-bold text-teal-700">${row.interval}</td>
+      <td class="py-2.5 px-3 font-mono text-navy-900">${row.boundaries}</td>
+      <td class="py-2.5 px-3 font-mono text-navy-900 text-center font-medium">${formatNum(row.midpoint)}</td>
+      <td class="py-2.5 px-3 font-mono font-bold text-navy-900 text-center bg-teal-50">${row.frequency}</td>
+      <td class="py-2.5 px-3 font-mono text-teal-700 text-center font-semibold">${formatNum(row.relFrequency)}%</td>
+      <td class="py-2.5 px-3 font-mono text-blue-900 text-center">${row.cumFreqLess}</td>
+      <td class="py-2.5 px-3 font-mono text-amber-700 text-center">${row.cumFreqMore}</td>
     </tr>
   `).join('');
 
@@ -381,9 +381,9 @@ function setChartTab(tabName) {
     const btn = document.getElementById(`tab-chart-${t}`);
     if (btn) {
       if (t === tabName) {
-        btn.className = 'px-4 py-2 text-xs md:text-sm font-semibold rounded-lg bg-indigo-600 text-white shadow-md shadow-indigo-600/30 transition-all';
+        btn.className = 'px-4 py-2 text-xs md:text-sm font-semibold rounded-lg bg-teal-700 text-white shadow-md shadow-teal-700/30 transition-all';
       } else {
-        btn.className = 'px-4 py-2 text-xs md:text-sm font-medium rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-all';
+        btn.className = 'px-4 py-2 text-xs md:text-sm font-medium rounded-lg text-navy-800 hover:text-teal-700 hover:bg-slate-50 transition-all';
       }
     }
   });
@@ -399,11 +399,11 @@ function setBoxplotOrientation(orient) {
 
   if (btnH && btnV) {
     if (orient === 'h') {
-      btnH.className = 'px-3 py-1 text-xs font-semibold rounded-md bg-indigo-600 text-white shadow-xs';
-      btnV.className = 'px-3 py-1 text-xs font-medium rounded-md text-slate-400 hover:text-white';
+      btnH.className = 'px-3 py-1 text-xs font-semibold rounded-md bg-teal-700 text-white shadow-xs';
+      btnV.className = 'px-3 py-1 text-xs font-medium rounded-md text-navy-800 hover:text-teal-700';
     } else {
-      btnH.className = 'px-3 py-1 text-xs font-medium rounded-md text-slate-400 hover:text-white';
-      btnV.className = 'px-3 py-1 text-xs font-semibold rounded-md bg-indigo-600 text-white shadow-xs';
+      btnH.className = 'px-3 py-1 text-xs font-medium rounded-md text-navy-800 hover:text-teal-700';
+      btnV.className = 'px-3 py-1 text-xs font-semibold rounded-md bg-teal-700 text-white shadow-xs';
     }
   }
 
